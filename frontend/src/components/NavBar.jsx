@@ -6,7 +6,7 @@ const Navbar = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   useEffect(() => {
-    // Logged in if token exists (JWT)
+    
     const token = localStorage.getItem("token");
     setIsLoggedIn(!!token);
   }, []);
@@ -21,7 +21,7 @@ const Navbar = () => {
   return (
     <header className="w-full bg-gray-900 shadow-lg fixed top-0 z-50">
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-        {/* LEFT: LOGO */}
+        
         <Link
           to="/"
           className="text-2xl font-extrabold text-transparent bg-clip-text 
@@ -31,7 +31,7 @@ const Navbar = () => {
           VoiceGym
         </Link>
 
-        {/* CENTER: NAV LINKS */}
+      
         <nav className="hidden md:flex items-center gap-4">
           {["Home", "Speech", "Breathing", "Games"].map((item) => (
             <Link
@@ -47,7 +47,7 @@ const Navbar = () => {
           ))}
         </nav>
 
-        {/* RIGHT: LOGIN / LOGOUT BUTTON (same styling) */}
+        
         <div className="flex items-center">
           {isLoggedIn ? (
             <button

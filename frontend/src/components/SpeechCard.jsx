@@ -23,7 +23,7 @@ const SpeechCard = ({
   const recognitionRef = useRef(null);
   const streamRef = useRef(null);
 
-  // guards
+  
   const stopGuardRef = useRef(false);
   const isRecordingRef = useRef(false);
   const autoStoppedRef = useRef(false);
@@ -32,7 +32,7 @@ const SpeechCard = ({
     window.SpeechRecognition || window.webkitSpeechRecognition;
 
   const [isRecording, setIsRecording] = useState(false);
-  const [processing, setProcessing] = useState(false); // ✅ NEW: stop button should turn off after recording ends
+  const [processing, setProcessing] = useState(false); 
   const [audioURL, setAudioURL] = useState(null);
   const [accuracy, setAccuracy] = useState(null);
   const [wordComparison, setWordComparison] = useState([]);
@@ -41,11 +41,11 @@ const SpeechCard = ({
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState("");
 
-  /* ------------------ Whisper ------------------ */
+  
   const sendToWhisper = async (audioBlob) => {
     const formData = new FormData();
     formData.append("file", audioBlob, "audio.webm");
-    formData.append("expected", exercise.text); // ✅ send expected sentence
+    formData.append("expected", exercise.text);
 
     const res = await fetch("http://localhost:8000/transcribe", {
       method: "POST",
@@ -60,7 +60,7 @@ const SpeechCard = ({
     return res.json();
   };
 
-  /* ------------------ Save attempt ------------------ */
+
   const saveAttemptToDB = async (exerciseId, transcriptText, score) => {
     const token = localStorage.getItem("token");
     if (!token) return;
@@ -86,7 +86,7 @@ const SpeechCard = ({
     }
   };
 
-  /* ------------------ Helpers ------------------ */
+ 
   const stopStreamTracks = () => {
     try {
       if (streamRef.current) {
@@ -125,7 +125,6 @@ const SpeechCard = ({
     stopStreamTracks();
   };
 
-  /* ------------------ Accuracy ------------------ */
   const speakFeedback = (accuracyScore) => {
     if (!window.speechSynthesis) return;
 
@@ -170,31 +169,30 @@ const SpeechCard = ({
     return score;
   };
 
-  /* ------------------ Stop recording ------------------ */
+  
   const stopRecording = () => {
-    // ✅ stop only if recording
+  
     if (!isRecordingRef.current) return;
     if (stopGuardRef.current) return;
 
     stopGuardRef.current = true;
 
-    // ✅ IMPORTANT FIX:
-    // Turn OFF the stop button immediately when recording ends
+  
     isRecordingRef.current = false;
     setIsRecording(false);
-    setProcessing(true); // now we are processing/transcribing
+    setProcessing(true); 
     onStop?.();
 
     stopRecognition();
     stopRecorder();
 
-    // cleanup mic tracks
+    
     setTimeout(() => stopStreamTracks(), 400);
   };
 
-  /* ------------------ Start recording ------------------ */
+  
   const startRecording = async () => {
-    if (processing) return; // ✅ don't allow new record while processing previous one
+    if (processing) return; 
     if (isRecordingRef.current) return;
     if (isRecordingGlobal && !isThisRecording) return;
 
@@ -222,7 +220,7 @@ const SpeechCard = ({
       };
 
       recorder.onstop = async () => {
-        // mic cleanup
+        
         stopStreamTracks();
 
         const blob = new Blob(audioChunksRef.current, { type: "audio/webm" });
@@ -251,13 +249,13 @@ const SpeechCard = ({
         } catch (e) {
           setSaveError(e.message || "Transcription failed");
         } finally {
-          // ✅ reset processing + guard after everything is done
+          
           stopGuardRef.current = false;
           setProcessing(false);
         }
       };
 
-      // ✅ optional SpeechRecognition auto stop
+      
       if (SpeechRecognition) {
         const rec = new SpeechRecognition();
         recognitionRef.current = rec;
@@ -269,13 +267,13 @@ const SpeechCard = ({
         rec.onresult = (event) => {
           const spokenText = event.results?.[0]?.[0]?.transcript || "";
           if (spokenText) {
-            // Optional immediate UI feedback
+          
             setTranscript(spokenText);
             calculateAccuracy(spokenText);
 
             if (!autoStoppedRef.current) {
               autoStoppedRef.current = true;
-              stopRecording(); // ✅ will instantly switch Stop->Record
+              stopRecording(); 
             }
           }
         };
@@ -283,7 +281,7 @@ const SpeechCard = ({
         rec.onend = () => {
           if (!autoStoppedRef.current) {
             autoStoppedRef.current = true;
-            stopRecording(); // ✅ will instantly switch Stop->Record
+            stopRecording(); 
           }
         };
 
@@ -308,7 +306,7 @@ const SpeechCard = ({
     }
   };
 
-  /* ------------------ local history ------------------ */
+  
   useEffect(() => {
     if (accuracy === null) return;
 
@@ -324,7 +322,7 @@ const SpeechCard = ({
 
   useEffect(() => {
     return () => hardStop();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    
   }, []);
 
   const playAudio = () => {
@@ -334,7 +332,7 @@ const SpeechCard = ({
 
   return (
     <>
-      {/* BACKDROP */}
+      
       {expanded && (
         <div className="fixed inset-0 bg-black/60 z-40" onClick={onBack} />
       )}
@@ -352,7 +350,7 @@ const SpeechCard = ({
             : "p-5"
         }`}
       >
-        {/* BACK BUTTON */}
+        
         {expanded && (
           <button
             onClick={(e) => {
@@ -374,7 +372,7 @@ const SpeechCard = ({
         <h3 className="text-xl font-bold text-white mb-2">{exercise.title}</h3>
         <p className="text-sm text-slate-400 mb-4">{exercise.desc}</p>
 
-        {/* EXPECTED TEXT */}
+        
         <div className="bg-black/40 border border-gray-700 rounded-lg p-4 mb-4 text-slate-300">
           “{exercise.text}”
         </div>
@@ -392,7 +390,7 @@ const SpeechCard = ({
           </div>
         )}
 
-        {/* WORD FEEDBACK */}
+        
         {wordComparison.length > 0 && (
           <div className="mb-4 text-sm">
             <span className="font-semibold text-cyan-400">Word feedback:</span>
@@ -414,7 +412,7 @@ const SpeechCard = ({
           </div>
         )}
 
-        {/* ACCURACY */}
+        
         {accuracy !== null && <AccuracyRing accuracy={accuracy} />}
 
         {saveError && <p className="text-red-400 text-xs mt-2">{saveError}</p>}
@@ -425,9 +423,9 @@ const SpeechCard = ({
           <p className="text-gray-400 text-xs mt-2">Processing audio...</p>
         )}
 
-        {/* ✅ CONTROLS */}
+        
         <div className="flex gap-3 mt-auto">
-          {/* ✅ NON-EXPANDED MODE: Record button ONLY opens expanded view */}
+        
           {!expanded ? (
             <button
               onClick={(e) => {
@@ -442,7 +440,7 @@ const SpeechCard = ({
             </button>
           ) : (
             <>
-              {/* ✅ Expanded mode controls */}
+              
               {!isRecording ? (
                 <button
                   onClick={(e) => {
@@ -476,7 +474,7 @@ const SpeechCard = ({
             </>
           )}
 
-          {/* Playback */}
+          
           <button
             onClick={(e) => {
               e.stopPropagation();

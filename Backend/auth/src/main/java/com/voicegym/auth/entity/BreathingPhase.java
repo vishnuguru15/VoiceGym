@@ -15,15 +15,15 @@ public class BreathingPhase {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // links to breathing_exercises.id (basic/deep/quick)
+
     @Column(nullable = false, length = 50)
     private String exerciseId;
 
     @Column(nullable = false)
-    private int phaseOrder; // 1,2,3...
+    private int phaseOrder; 
 
     @Column(nullable = false)
-    private String label; // Inhale / Hold / Exhale
+    private String label; 
 
     @Column(nullable = false)
     private int timeSeconds;

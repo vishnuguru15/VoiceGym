@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import Navbar from "../components/NavBar";
 import { FaWind, FaArrowLeft } from "react-icons/fa";
 
-// 🔊 Voice guidance
+
 const speak = (text) => {
   if (!window.speechSynthesis) return;
   speechSynthesis.cancel();
@@ -14,14 +14,14 @@ const speak = (text) => {
   speechSynthesis.speak(utter);
 };
 
-// ✅ Parse "4 Seconds - 4 Seconds - 6 Seconds" -> [4,4,6]
+
 const parseDuration = (durationStr) => {
   if (!durationStr) return null;
 
   const nums = durationStr
     .split("-")
     .map((part) => {
-      const m = part.match(/\d+/); // extract first number
+      const m = part.match(/\d+/); 
       return m ? parseInt(m[0], 10) : null;
     })
     .filter((n) => Number.isFinite(n));
@@ -31,7 +31,7 @@ const parseDuration = (durationStr) => {
 };
 
 const BreathingPlayer = () => {
-  const { type } = useParams(); // exercise id (basic/deep/quick/custom)
+  const { type } = useParams(); 
   const navigate = useNavigate();
 
   const [phases, setPhases] = useState([]);
@@ -42,12 +42,12 @@ const BreathingPlayer = () => {
   const [isPaused, setIsPaused] = useState(false);
   const [cycles, setCycles] = useState(0);
 
-  // ⏱ session tracking
+  
   const sessionStartRef = useRef(Date.now());
 
   const currentPhase = phases[phaseIndex];
 
-  // ✅ Fetch exercise details -> build phases from duration
+  
   useEffect(() => {
     const fetchExerciseAndBuildPhases = async () => {
       try {
@@ -68,7 +68,7 @@ const BreathingPlayer = () => {
 
         const exercise = await res.json();
 
-        // ✅ Convert duration string into timings
+        
         const nums = parseDuration(exercise.duration);
 
         const built = nums
@@ -91,7 +91,7 @@ const BreathingPlayer = () => {
       } catch (e) {
         console.error("Load exercise failed:", e);
 
-        // fallback hardcoded
+        
         const fallback = [
           { label: "Inhale", time: 4 },
           { label: "Hold", time: 4 },
@@ -108,7 +108,7 @@ const BreathingPlayer = () => {
     fetchExerciseAndBuildPhases();
   }, [type]);
 
-  // 🔁 Timer logic
+
   useEffect(() => {
     if (loading) return;
     if (!phases.length) return;
@@ -132,14 +132,14 @@ const BreathingPlayer = () => {
     return () => clearTimeout(timer);
   }, [count, phaseIndex, phases, isPaused, loading, currentPhase?.label]);
 
-  // 🔊 Speak phase name
+  
   useEffect(() => {
     if (!loading && currentPhase?.label) {
       speak(currentPhase.label);
     }
   }, [currentPhase?.label, loading]);
 
-  // 💾 Save session on exit (unchanged)
+  
   useEffect(() => {
     return () => {
       const durationSeconds = Math.floor(
@@ -162,7 +162,7 @@ const BreathingPlayer = () => {
     };
   }, [cycles, type]);
 
-  // 🔵 Animation scale
+  
   const scale =
     currentPhase?.label === "Inhale"
       ? 1.15

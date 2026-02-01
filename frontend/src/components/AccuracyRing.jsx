@@ -7,7 +7,7 @@ const AccuracyRing = ({ accuracy }) => {
   return (
     <div className="flex items-center justify-center">
       <svg width="120" height="120">
-        {/* Background ring */}
+        
         <circle
           cx="60"
           cy="60"
@@ -17,7 +17,7 @@ const AccuracyRing = ({ accuracy }) => {
           fill="none"
         />
 
-        {/* Animated ring */}
+        
         <motion.circle
           cx="60"
           cy="60"
@@ -35,7 +35,7 @@ const AccuracyRing = ({ accuracy }) => {
           transition={{ duration: 1.2, ease: "easeOut" }}
         />
 
-        {/* Text */}
+        
         <text
           x="50%"
           y="50%"

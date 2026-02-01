@@ -13,7 +13,7 @@ const DashboardNavBar = () => {
     <header className="w-full bg-gray-900 shadow-lg fixed top-0 z-50">
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
 
-        {/* LEFT: LOGO */}
+      
         <Link 
           to="/" 
           className="text-2xl font-extrabold text-transparent bg-clip-text 
@@ -23,7 +23,7 @@ const DashboardNavBar = () => {
           VoiceGym
         </Link>
 
-        {/* CENTER: NAV LINKS */}
+        
         <nav className="hidden md:flex items-center gap-4">
           {["Home", "Speech", "Breathing", "Games"].map((item) => (
             <Link
@@ -39,7 +39,7 @@ const DashboardNavBar = () => {
           ))}
         </nav>
 
-        {/* RIGHT: LOGOUT BUTTON (same styling) */}
+        
         <div className="flex items-center">
           <button
             onClick={handleLogout}

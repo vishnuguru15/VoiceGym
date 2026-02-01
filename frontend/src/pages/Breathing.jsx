@@ -23,7 +23,7 @@ const Breathing = () => {
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState("");
 
-  // ✅ Read user from localStorage (role based UI)
+  
   const user = (() => {
     try {
       return JSON.parse(localStorage.getItem("user") || "null");
@@ -46,7 +46,7 @@ const Breathing = () => {
     setFavorite(id);
   };
 
-  // ✅ fetch function (reusable)
+  
   const fetchExercises = useCallback(async () => {
     try {
       setLoading(true);
@@ -70,10 +70,10 @@ const Breathing = () => {
 
       const data = await res.json();
 
-      // ✅ Normalize fields so description always shows
+      
       const normalized = (Array.isArray(data) ? data : []).map((x) => ({
         ...x,
-        description: x.description ?? x.desc ?? "", // supports old field name too
+        description: x.description ?? x.desc ?? "", 
       }));
 
       setExercises(normalized);
@@ -85,12 +85,12 @@ const Breathing = () => {
     }
   }, []);
 
-  // ✅ Fetch on mount
+  
   useEffect(() => {
     fetchExercises();
   }, [fetchExercises]);
 
-  // ✅ ADMIN delete
+  
   const deleteExercise = async (id) => {
     if (!isAdmin) return;
 
@@ -109,7 +109,7 @@ const Breathing = () => {
         throw new Error(msg || "Delete failed");
       }
 
-      // ✅ remove from UI immediately (no refresh needed)
+     
       setExercises((prev) => prev.filter((x) => x.id !== id));
     } catch (e) {
       alert(e.message);
@@ -122,7 +122,7 @@ const Breathing = () => {
         <DashboardNavBar/>
       </div>
 
-      {/* Intro Modal */}
+    
       <AnimatePresence>
         {showIntro && (
           <motion.div
@@ -153,7 +153,7 @@ const Breathing = () => {
         )}
       </AnimatePresence>
 
-      {/* Content */}
+     
       <div className="pt-24 px-6 max-w-6xl mx-auto">
         <h1
           className="text-5xl font-extrabold text-center mb-6
@@ -163,14 +163,14 @@ const Breathing = () => {
           Breathing Exercises
         </h1>
 
-        {/* ✅ Page description text */}
+       
         <p className="text-center text-gray-400 mb-14 max-w-3xl mx-auto">
           Practice guided breathing patterns to improve control, calm your mind,
           and build stronger vocal support. Pick an exercise below and follow
           the rhythm.
         </p>
 
-        {/* ✅ Admin Add button */}
+       
         {isAdmin && (
           <div className="flex justify-center mb-10">
             <button
@@ -184,7 +184,7 @@ const Breathing = () => {
           </div>
         )}
 
-        {/* Status messages */}
+     
         {loading && (
           <p className="text-center text-gray-400 mb-6">
             Loading exercises...
@@ -194,7 +194,7 @@ const Breathing = () => {
           <p className="text-center text-red-400 mb-6">{errorMsg}</p>
         )}
 
-        {/* ✅ No exercises case */}
+      
         {!loading && !errorMsg && exercises.length === 0 && (
           <p className="text-center text-gray-400 mb-6">
             No breathing exercises found in DB.
@@ -211,19 +211,19 @@ const Breathing = () => {
               whileHover={{ scale: 1.05 }}
               className="relative cursor-pointer"
             >
-              {/* Glow */}
+              
               <div
                 className={`absolute inset-0 blur-xl opacity-30
                             bg-linear-to-br ${exercise.color}`}
               />
 
-              {/* Card */}
+              
               <div
                 className="relative bg-gray-800/80 border border-gray-700
                            rounded-3xl p-8 h-85
                            flex flex-col text-center"
               >
-                {/* Favorite */}
+               
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
@@ -239,7 +239,7 @@ const Breathing = () => {
                   <FaStar />
                 </button>
 
-                {/* Difficulty */}
+              
                 <span
                   className="absolute top-4 left-4 text-xs px-3 py-1 rounded-full
                              bg-gray-700 text-gray-200"
@@ -247,7 +247,7 @@ const Breathing = () => {
                   {exercise.difficulty}
                 </span>
 
-                {/* Icon */}
+               
                 <div
                   className={`w-20 h-20 mx-auto rounded-full flex items-center
                               justify-center text-3xl mb-6
@@ -258,7 +258,7 @@ const Breathing = () => {
 
                 <h2 className="text-2xl font-bold mb-2">{exercise.title}</h2>
 
-                {/* ✅ Description always shows */}
+               
                 <p className="text-gray-400 mb-4">
                   {exercise.description || "No description"}
                 </p>
@@ -267,7 +267,7 @@ const Breathing = () => {
                   Pattern: {exercise.duration}
                 </span>
 
-                {/* USER: Start */}
+               
                 {!isAdmin && (
                   <button
                     onClick={() => navigate(`/breathing/${exercise.id}`)}
@@ -278,7 +278,7 @@ const Breathing = () => {
                   </button>
                 )}
 
-                {/* ADMIN: Add button (you wanted this) */}
+               
                 {isAdmin && (
                   <button
                     onClick={() => navigate("/admin/breathing/add")}
@@ -289,7 +289,7 @@ const Breathing = () => {
                   </button>
                 )}
 
-                {/* ADMIN: Delete */}
+                
                 {isAdmin && (
                   <button
                     onClick={(e) => {
@@ -307,7 +307,7 @@ const Breathing = () => {
           ))}
         </div>
 
-        {/* ✅ optional: manual refresh button for admin (helps after add) */}
+        
         {isAdmin && (
           <div className="flex justify-center mt-10">
             <button

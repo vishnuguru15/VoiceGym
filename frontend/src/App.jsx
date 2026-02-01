@@ -26,12 +26,12 @@ const App = () => {
       <AutoLogout />
 
       <Routes>
-        {/* ✅ Public */}
+       
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
 
-        {/* ✅ User only */}
+     
         <Route
           path="/dashboard"
           element={
@@ -41,7 +41,7 @@ const App = () => {
           }
         />
 
-        {/* ✅ Admin only */}
+        
         <Route
           path="/admin/dashboard"
           element={
@@ -51,7 +51,7 @@ const App = () => {
           }
         />
 
-        {/* ✅ Any logged-in user */}
+        
         <Route
           path="/speech"
           element={
@@ -79,7 +79,7 @@ const App = () => {
           }
         />
 
-        {/* ✅ Admin pages */}
+        
         <Route
           path="/admin/breathing/add"
           element={

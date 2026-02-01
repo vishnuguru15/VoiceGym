@@ -6,8 +6,8 @@ import lombok.Setter;
 @Getter
 @Setter
 public class BreathingPhaseRequest {
-    private String exerciseId;   // basic/deep/quick
-    private int phaseOrder;      // 1,2,3
-    private String label;        // Inhale/Hold/Exhale
-    private int timeSeconds;     // 4,6,8...
+    private String exerciseId;   
+    private int phaseOrder;      
+    private String label;        
+    private int timeSeconds;    
 }

@@ -17,18 +17,18 @@ public class SpeechAttemptController {
 
     private final SpeechAttemptService service;
 
-    // ✅ Save attempt for a specific exercise
+    
     @PostMapping("/{exerciseId}")
     public SpeechAttemptResponse save(
             @PathVariable String exerciseId,
             @RequestBody SpeechAttemptRequest req,
             Authentication auth
     ) {
-        String userEmail = auth.getName(); // your JWT subject=email
+        String userEmail = auth.getName(); 
         return service.save(userEmail, exerciseId, req);
     }
 
-    // ✅ Get my attempt history
+    
     @GetMapping("/me")
     public List<SpeechAttemptResponse> myAttempts(Authentication auth) {
         return service.myAttempts(auth.getName());

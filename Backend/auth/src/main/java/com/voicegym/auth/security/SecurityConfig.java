@@ -25,7 +25,7 @@ public class SecurityConfig {
         http.authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/auth/register", "/api/auth/login").permitAll()
 
-                // Breathing Exercises:
+                
                 .requestMatchers(HttpMethod.GET, "/api/breathing-exercises/**").hasAnyRole("USER", "ADMIN")
                 .requestMatchers(HttpMethod.POST, "/api/breathing-exercises/**").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PUT, "/api/breathing-exercises/**").hasRole("ADMIN")
@@ -41,7 +41,7 @@ public class SecurityConfig {
 
 .requestMatchers(org.springframework.http.HttpMethod.DELETE, "/api/breathing-phases/**")
 .hasRole("ADMIN")
-// Speech exercises
+
 .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/speech-exercises/**")
 .hasAnyRole("USER", "ADMIN")
 .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/speech-exercises/**")
@@ -51,7 +51,6 @@ public class SecurityConfig {
 .requestMatchers(org.springframework.http.HttpMethod.DELETE, "/api/speech-exercises/**")
 .hasRole("ADMIN")
 
-// Speech attempts
 .requestMatchers("/api/speech-attempts/**")
 .hasAnyRole("USER", "ADMIN")
 

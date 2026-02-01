@@ -40,20 +40,20 @@ const AddBreathingExercise = () => {
         return;
       }
 
-      // ✅ basic validation
+    
       if (!id.trim() || !title.trim() || !description.trim() || !duration.trim()) {
         setError("Please fill all required fields.");
         return;
       }
 
       const payload = {
-        id: id.trim(), // e.g. basic, deep, quick
+        id: id.trim(), 
         title: title.trim(),
         description: description.trim(),
-        duration: duration.trim(), // e.g. "4 Seconds - 4 Seconds - 6 Seconds"
+        duration: duration.trim(), 
         difficulty,
-        icon, // wind | leaf | bolt
-        color, // tailwind classes
+        icon, 
+        color, 
       };
 
       const res = await fetch("http://localhost:8080/api/breathing-exercises", {
@@ -71,7 +71,7 @@ const AddBreathingExercise = () => {
       }
 
       setSuccess("✅ Breathing exercise added successfully!");
-      // optional: redirect after success
+    
       setTimeout(() => navigate("/breathing"), 900);
     } catch (err) {
       setError(err.message || "Something went wrong");
@@ -87,7 +87,7 @@ const AddBreathingExercise = () => {
       </div>
 
       <div className="pt-24 px-6 max-w-4xl mx-auto">
-        {/* Back Button */}
+       
         <motion.button
           onClick={() => navigate(-1)}
           className="mb-6 flex items-center gap-2
@@ -103,7 +103,7 @@ const AddBreathingExercise = () => {
           <FaArrowLeft /> Back
         </motion.button>
 
-        {/* Title */}
+       
         <motion.h1
           className="text-4xl font-extrabold mb-2
                      bg-clip-text text-transparent
@@ -117,7 +117,7 @@ const AddBreathingExercise = () => {
           Admin panel — add new breathing exercise content.
         </p>
 
-        {/* Messages */}
+     
         {error && (
           <p className="text-red-400 text-sm mb-4 text-center">{error}</p>
         )}
@@ -125,7 +125,7 @@ const AddBreathingExercise = () => {
           <p className="text-green-400 text-sm mb-4 text-center">{success}</p>
         )}
 
-        {/* Form */}
+       
         <motion.form
           onSubmit={handleSubmit}
           className="bg-gray-800/70 border border-gray-700 rounded-2xl p-8 shadow-xl space-y-6"
@@ -133,7 +133,7 @@ const AddBreathingExercise = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          {/* ID */}
+         
           <div>
             <label className="block text-sm text-gray-300 mb-2">
               Exercise ID (unique) *
@@ -152,7 +152,7 @@ const AddBreathingExercise = () => {
             </p>
           </div>
 
-          {/* Title */}
+         
           <div>
             <label className="block text-sm text-gray-300 mb-2">Title *</label>
             <input
@@ -166,7 +166,7 @@ const AddBreathingExercise = () => {
             />
           </div>
 
-          {/* Description */}
+         
           <div>
             <label className="block text-sm text-gray-300 mb-2">
               Description *
@@ -183,7 +183,7 @@ const AddBreathingExercise = () => {
             />
           </div>
 
-          {/* Duration */}
+      
           <div>
             <label className="block text-sm text-gray-300 mb-2">
               Duration Pattern *
@@ -199,7 +199,7 @@ const AddBreathingExercise = () => {
             />
           </div>
 
-          {/* Difficulty + Icon */}
+          
           <div className="grid md:grid-cols-2 gap-6">
             <div>
               <label className="block text-sm text-gray-300 mb-2">
@@ -234,7 +234,7 @@ const AddBreathingExercise = () => {
             </div>
           </div>
 
-          {/* Color */}
+        
           <div>
             <label className="block text-sm text-gray-300 mb-2">
               Card Gradient Color
@@ -258,7 +258,7 @@ const AddBreathingExercise = () => {
             </p>
           </div>
 
-          {/* Submit */}
+         
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.96 }}

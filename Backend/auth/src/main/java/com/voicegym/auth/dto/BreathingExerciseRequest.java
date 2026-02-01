@@ -11,6 +11,6 @@ public class BreathingExerciseRequest {
     private String description;
     private String duration;
     private String difficulty;
-    private String icon;   // wind/leaf/bolt
-    private String color;  // tailwind gradient string
+    private String icon;  
+    private String color; 
 }

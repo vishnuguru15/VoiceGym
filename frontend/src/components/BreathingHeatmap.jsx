@@ -12,7 +12,7 @@ const getHeatmapData = () => {
     map[day] = (map[day] || 0) + 1;
   });
 
-  // last 28 days
+  
   const days = [];
   for (let i = 27; i >= 0; i--) {
     const d = new Date();

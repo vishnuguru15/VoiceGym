@@ -15,7 +15,7 @@ const AutoLogout = () => {
         logout();
         navigate("/login", { replace: true });
       }
-    }, 3000); // checks every 3 seconds
+    }, 3000); 
 
     return () => clearInterval(interval);
   }, [navigate]);

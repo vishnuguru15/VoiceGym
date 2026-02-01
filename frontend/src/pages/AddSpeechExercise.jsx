@@ -69,7 +69,7 @@ const AddSpeechExercise = () => {
         throw new Error(msg || "Failed to add speech exercise");
       }
 
-      setSuccess("✅ Speech exercise added successfully!");
+      setSuccess("Speech exercise added successfully!");
       setTimeout(() => navigate("/speech"), 900);
     } catch (err) {
       setError(err.message || "Something went wrong");
@@ -85,7 +85,7 @@ const AddSpeechExercise = () => {
       </div>
 
       <div className="pt-24 px-6 max-w-4xl mx-auto">
-        {/* Back Button */}
+       
         <motion.button
           onClick={() => navigate(-1)}
           className="mb-6 flex items-center gap-2
@@ -101,7 +101,7 @@ const AddSpeechExercise = () => {
           <FaArrowLeft /> Back
         </motion.button>
 
-        {/* Title */}
+       
         <motion.h1
           className="text-4xl font-extrabold mb-2
                      bg-clip-text text-transparent
@@ -116,7 +116,7 @@ const AddSpeechExercise = () => {
           Admin panel — add new speech training content.
         </p>
 
-        {/* Messages */}
+      
         {error && (
           <p className="text-red-400 text-sm mb-4 text-center">{error}</p>
         )}
@@ -124,7 +124,7 @@ const AddSpeechExercise = () => {
           <p className="text-green-400 text-sm mb-4 text-center">{success}</p>
         )}
 
-        {/* Form */}
+       
         <motion.form
           onSubmit={handleSubmit}
           className="bg-gray-800/70 border border-gray-700 rounded-2xl p-8 shadow-xl space-y-6"
@@ -132,7 +132,7 @@ const AddSpeechExercise = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          {/* Title */}
+        
           <div>
             <label className="block text-sm text-gray-300 mb-2">
               Title *
@@ -148,7 +148,7 @@ const AddSpeechExercise = () => {
             />
           </div>
 
-          {/* Description */}
+        
           <div>
             <label className="block text-sm text-gray-300 mb-2">
               Description *
@@ -165,7 +165,7 @@ const AddSpeechExercise = () => {
             />
           </div>
 
-          {/* Expected Text */}
+         
           <div>
             <label className="block text-sm text-gray-300 mb-2">
               Expected Text *
@@ -185,7 +185,7 @@ const AddSpeechExercise = () => {
             </p>
           </div>
 
-          {/* Submit */}
+          
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.96 }}

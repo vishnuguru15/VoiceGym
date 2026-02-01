@@ -8,15 +8,15 @@ const Card = ({ title, description, icon }) => {
                     text-center shadow-lg transition-transform duration-300 
                     hover:scale-105 hover:shadow-2xl hover:border-purple-500
                     hover:from-purple-600 hover:to-blue-500
-                    p-6"> {/* Increased internal padding for more breathing space */}
+                    p-6"> 
       
-      {/* Icon */}
+      
       <div className="absolute top-4 right-4 text-5xl animate-bounce text-white">
         {icon}
       </div>
 
-      {/* Card Body */}
-      <div className="card-body mt-10 px-4"> {/* Increased top margin for spacing */}
+      
+      <div className="card-body mt-10 px-4"> 
         <h3 className="card-title text-2xl font-bold text-white mb-4">
           {title}
         </h3>
@@ -25,7 +25,7 @@ const Card = ({ title, description, icon }) => {
         </p>
       </div>
 
-      {/* Bottom gradient line */}
+    
       <div className="absolute bottom-0 left-0 w-full h-1 bg-linear-to-r from-purple-400 via-pink-500 to-red-500 rounded-b-xl"></div>
     </div>
   );

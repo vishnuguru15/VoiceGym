@@ -13,7 +13,7 @@ public class BreathingExercise {
 
     @Id
     @Column(length = 50)
-    private String id; // basic, deep, quick (same as your routes)
+    private String id; 
 
     @Column(nullable = false)
     private String title;
@@ -22,14 +22,14 @@ public class BreathingExercise {
     private String description;
 
     @Column(nullable = false)
-    private String duration; // "4 Seconds - 4 Seconds - 6 Seconds"
+    private String duration; 
 
     @Column(nullable = false)
-    private String difficulty; // Beginner / Intermediate
+    private String difficulty; 
 
     @Column(nullable = false)
-    private String icon; // "wind" | "leaf" | "bolt"
+    private String icon; 
 
     @Column(nullable = false)
-    private String color; // "from-cyan-400 to-blue-500"
+    private String color;
 }

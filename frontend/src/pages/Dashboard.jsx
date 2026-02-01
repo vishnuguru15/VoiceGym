@@ -24,7 +24,7 @@ const Dashboard = () => {
     bestStreak: 0,
   });
 
-  // ✅ Username from DB (stored in localStorage after login)
+  
   const [username, setUsername] = useState("");
 
   useEffect(() => {
@@ -36,7 +36,7 @@ const Dashboard = () => {
     }
   }, []);
 
-  /* ---------------- SPEECH ACCURACY ---------------- */
+ 
   useEffect(() => {
     try {
       const history = JSON.parse(localStorage.getItem("speechAccuracy") || "[]");
@@ -56,13 +56,13 @@ const Dashboard = () => {
     }
   }, []);
 
-  /* ---------------- BREATHING DATA ---------------- */
+  
   useEffect(() => {
     const history = JSON.parse(localStorage.getItem("breathingHistory") || "[]");
 
     if (history.length === 0) return;
 
-    // Chart data
+   
     setBreathingData(
       history.map((item, index) => ({
         session: index + 1,
@@ -70,14 +70,13 @@ const Dashboard = () => {
       }))
     );
 
-    // Total sessions
+   
     const totalSessions = history.length;
 
-    // Average duration
+   
     const totalTime = history.reduce((sum, s) => sum + s.durationSeconds, 0);
     const avgDuration = Math.round(totalTime / totalSessions);
 
-    // Best streak (by day)
     const days = [
       ...new Set(history.map((s) => new Date(s.timestamp).toDateString())),
     ].sort((a, b) => new Date(a) - new Date(b));
@@ -104,7 +103,7 @@ const Dashboard = () => {
     });
   }, []);
 
-  /* ---------------- DASHBOARD STATS ---------------- */
+
   const stats = [
     {
       title: "Speech Clarity",
@@ -155,7 +154,7 @@ const Dashboard = () => {
       <DashboardNavBar/>
 
       <div className="pt-24 max-w-7xl mx-auto px-6">
-        {/* Welcome */}
+        
         <h1 className="text-4xl font-extrabold mb-2">
           Welcome back {username ? `${username} 👋` : "👋"}
         </h1>
@@ -163,7 +162,7 @@ const Dashboard = () => {
           Your AI trainer is ready for today's session
         </p>
 
-        {/* Stats */}
+        
         <div className="grid md:grid-cols-4 gap-6 mb-14">
           {stats.map((stat, index) => (
             <motion.div
@@ -178,7 +177,7 @@ const Dashboard = () => {
           ))}
         </div>
 
-        {/* Modules */}
+        
         <h2 className="text-3xl font-bold mb-6">Training Modules</h2>
 
         <div className="grid md:grid-cols-3 gap-8">
@@ -204,7 +203,7 @@ const Dashboard = () => {
           ))}
         </div>
 
-        {/* Speech Accuracy */}
+      
         {accuracyData.length > 0 && (
           <>
             <h2 className="text-3xl font-bold mt-16 mb-6">
@@ -216,7 +215,7 @@ const Dashboard = () => {
           </>
         )}
 
-        {/* Breathing Progress */}
+    
         {breathingData.length > 0 && (
           <>
             <h2 className="text-3xl font-bold mt-16 mb-6">

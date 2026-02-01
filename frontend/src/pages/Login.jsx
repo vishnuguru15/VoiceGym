@@ -21,7 +21,7 @@ const Login = () => {
         body: JSON.stringify({ email, password }),
       });
 
-      // ✅ handle error response
+    
       if (!res.ok) {
         let msg = "Invalid email or password";
         try {
@@ -35,11 +35,7 @@ const Login = () => {
 
       const data = await res.json();
 
-      /**
-       * ✅ Support both common backend response shapes:
-       * A) { token, email, username, role }
-       * B) { token, user: { email, username, role } }
-       */
+      
       const token = data.token || data.jwt || data.accessToken;
       const userObj = data.user || data;
 
@@ -50,14 +46,14 @@ const Login = () => {
       if (!token) throw new Error("Token missing from login response");
       if (!role) throw new Error("Role missing from login response");
 
-      // ✅ Save for guards + API calls
+      
       localStorage.setItem("token", token);
       localStorage.setItem(
         "user",
         JSON.stringify({ email: userEmail, username, role })
       );
 
-      // ✅ ROLE BASED REDIRECT
+      
       if (role === "ADMIN") {
         navigate("/admin/dashboard", { replace: true });
       } else {

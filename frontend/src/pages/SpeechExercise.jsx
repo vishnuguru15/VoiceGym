@@ -14,7 +14,7 @@ const SpeechExercise = () => {
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState("");
 
-  // ✅ Read user role
+  
   const user = (() => {
     try {
       return JSON.parse(localStorage.getItem("user") || "null");
@@ -48,7 +48,7 @@ const SpeechExercise = () => {
 
       const data = await res.json();
 
-      // ✅ map backend -> SpeechCard shape
+      
       const mapped = (Array.isArray(data) ? data : []).map((x) => ({
         id: x.id,
         title: x.title,
@@ -69,7 +69,7 @@ const SpeechExercise = () => {
     loadExercises();
   }, []);
 
-  // ✅ ADMIN delete
+ 
   const deleteExercise = async (id) => {
     if (!isAdmin) return;
 
@@ -88,7 +88,7 @@ const SpeechExercise = () => {
         throw new Error(msg || "Delete failed");
       }
 
-      // ✅ update UI instantly
+      
       setExercises((prev) => prev.filter((x) => x.id !== id));
     } catch (e) {
       alert(e.message);
@@ -98,7 +98,7 @@ const SpeechExercise = () => {
   return (
     <div className="min-h-screen bg-base-300 overflow-y-auto">
 
-      {/* NAVBAR */}
+      
       <div className="fixed top-0 w-full h-16 z-50">
         <DashboardNavBar/>
       </div>
@@ -151,7 +151,7 @@ const SpeechExercise = () => {
             speech exercises designed to improve clarity and confidence.
           </p>
 
-          {/* ✅ ADMIN add button (no base UI change) */}
+        
           {isAdmin && (
             <div className="mt-6 flex justify-center">
               <button
@@ -179,7 +179,7 @@ const SpeechExercise = () => {
           </p>
         )}
 
-        {/* CARDS */}
+        
         <div className="flex-1 px-6 pb-6 max-w-6xl mx-auto">
           {activeCard ? (
             <SpeechCard
@@ -191,7 +191,7 @@ const SpeechExercise = () => {
             <div className="grid md:grid-cols-3 gap-6">
               {exercises.map((ex) => (
                 <div key={ex.id} className="relative">
-                  {/* ✅ admin delete button on top-right of card */}
+               
                   {isAdmin && (
                     <button
                       onClick={() => deleteExercise(ex.id)}
@@ -215,7 +215,7 @@ const SpeechExercise = () => {
           )}
         </div>
 
-        {/* optional refresh button for admin */}
+       
         {isAdmin && !activeCard && (
           <div className="pb-6 flex justify-center">
             <button

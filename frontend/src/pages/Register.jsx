@@ -35,7 +35,7 @@ const Register = () => {
     if (!res.ok) {
   if (res.status === 409) {
     const msg = await res.text();
-    throw new Error(msg); // "Email already used"
+    throw new Error(msg); 
   }
   throw new Error("Registration failed");
 }
