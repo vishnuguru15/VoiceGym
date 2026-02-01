@@ -4,24 +4,6 @@ import { motion } from "framer-motion";
 import Navbar from "../components/NavBar";
 import { FaWind, FaArrowLeft } from "react-icons/fa";
 
-const breathingData = {
-  basic: [
-    { label: "Inhale", time: 4 },
-    { label: "Hold", time: 4 },
-    { label: "Exhale", time: 6 },
-  ],
-  deep: [
-    { label: "Inhale", time: 6 },
-    { label: "Hold", time: 6 },
-    { label: "Exhale", time: 8 },
-  ],
-  quick: [
-    { label: "Inhale", time: 2 },
-    { label: "Hold", time: 1 },
-    { label: "Exhale", time: 2 },
-  ],
-};
-
 // 🔊 Voice guidance
 const speak = (text) => {
   if (!window.speechSynthesis) return;
@@ -32,28 +14,108 @@ const speak = (text) => {
   speechSynthesis.speak(utter);
 };
 
+// ✅ Parse "4 Seconds - 4 Seconds - 6 Seconds" -> [4,4,6]
+const parseDuration = (durationStr) => {
+  if (!durationStr) return null;
+
+  const nums = durationStr
+    .split("-")
+    .map((part) => {
+      const m = part.match(/\d+/); // extract first number
+      return m ? parseInt(m[0], 10) : null;
+    })
+    .filter((n) => Number.isFinite(n));
+
+  if (nums.length >= 3) return nums.slice(0, 3);
+  return null;
+};
+
 const BreathingPlayer = () => {
-  const { type } = useParams();
+  const { type } = useParams(); // exercise id (basic/deep/quick/custom)
   const navigate = useNavigate();
 
-  const phases = breathingData[type] || breathingData.basic;
+  const [phases, setPhases] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   const [phaseIndex, setPhaseIndex] = useState(0);
-  const [count, setCount] = useState(phases[0].time);
+  const [count, setCount] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [cycles, setCycles] = useState(0);
 
   // ⏱ session tracking
   const sessionStartRef = useRef(Date.now());
 
-  const phase = phases[phaseIndex];
+  const currentPhase = phases[phaseIndex];
+
+  // ✅ Fetch exercise details -> build phases from duration
+  useEffect(() => {
+    const fetchExerciseAndBuildPhases = async () => {
+      try {
+        setLoading(true);
+        const token = localStorage.getItem("token");
+
+        const id = type || "basic";
+
+        const res = await fetch(
+          `http://localhost:8080/api/breathing-exercises/${id}`,
+          { headers: { Authorization: `Bearer ${token}` } }
+        );
+
+        if (!res.ok) {
+          const msg = await res.text();
+          throw new Error(msg || "Failed to load exercise");
+        }
+
+        const exercise = await res.json();
+
+        // ✅ Convert duration string into timings
+        const nums = parseDuration(exercise.duration);
+
+        const built = nums
+          ? [
+              { label: "Inhale", time: nums[0] },
+              { label: "Hold", time: nums[1] },
+              { label: "Exhale", time: nums[2] },
+            ]
+          : [
+              { label: "Inhale", time: 4 },
+              { label: "Hold", time: 4 },
+              { label: "Exhale", time: 6 },
+            ];
+
+        setPhases(built);
+        setPhaseIndex(0);
+        setCount(built[0].time);
+        setCycles(0);
+        setIsPaused(false);
+      } catch (e) {
+        console.error("Load exercise failed:", e);
+
+        // fallback hardcoded
+        const fallback = [
+          { label: "Inhale", time: 4 },
+          { label: "Hold", time: 4 },
+          { label: "Exhale", time: 6 },
+        ];
+        setPhases(fallback);
+        setPhaseIndex(0);
+        setCount(fallback[0].time);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchExerciseAndBuildPhases();
+  }, [type]);
 
   // 🔁 Timer logic
   useEffect(() => {
+    if (loading) return;
+    if (!phases.length) return;
     if (isPaused) return;
 
     if (count === 0) {
-      if (phase.label === "Exhale") {
+      if (currentPhase?.label === "Exhale") {
         setCycles((c) => c + 1);
       }
 
@@ -68,14 +130,16 @@ const BreathingPlayer = () => {
     }, 1000);
 
     return () => clearTimeout(timer);
-  }, [count, phaseIndex, phases, isPaused, phase.label]);
+  }, [count, phaseIndex, phases, isPaused, loading, currentPhase?.label]);
 
   // 🔊 Speak phase name
   useEffect(() => {
-    speak(phase.label);
-  }, [phase.label]);
+    if (!loading && currentPhase?.label) {
+      speak(currentPhase.label);
+    }
+  }, [currentPhase?.label, loading]);
 
-  // 💾 Save session on exit
+  // 💾 Save session on exit (unchanged)
   useEffect(() => {
     return () => {
       const durationSeconds = Math.floor(
@@ -100,9 +164,9 @@ const BreathingPlayer = () => {
 
   // 🔵 Animation scale
   const scale =
-    phase.label === "Inhale"
+    currentPhase?.label === "Inhale"
       ? 1.15
-      : phase.label === "Hold"
+      : currentPhase?.label === "Hold"
       ? 1.05
       : 0.85;
 
@@ -135,58 +199,65 @@ const BreathingPlayer = () => {
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
         >
-          {type?.toUpperCase()} BREATHING
+          {(type || "basic").toUpperCase()} BREATHING
         </motion.h1>
 
         <p className="text-gray-400 mb-6 text-sm">
           Follow the rhythm and relax your breath
         </p>
 
-        <div className="flex gap-3 mb-6">
-          {phases.map((_, i) => (
-            <div
-              key={i}
-              className={`h-2 rounded-full transition-all duration-500 ${
-                i === phaseIndex
-                  ? "w-20 bg-cyan-400"
-                  : "w-12 bg-gray-600"
-              }`}
-            />
-          ))}
-        </div>
+        {loading ? (
+          <div className="text-gray-300">Loading...</div>
+        ) : (
+          <>
+            <div className="flex gap-3 mb-6">
+              {phases.map((_, i) => (
+                <div
+                  key={i}
+                  className={`h-2 rounded-full transition-all duration-500 ${
+                    i === phaseIndex ? "w-20 bg-cyan-400" : "w-12 bg-gray-600"
+                  }`}
+                />
+              ))}
+            </div>
 
-        <motion.div
-          className="w-64 h-64 rounded-full flex items-center justify-center
-                     bg-linear-to-br from-cyan-400 to-blue-500 shadow-2xl"
-          animate={{ scale }}
-          transition={{ duration: phase.time, ease: "easeInOut" }}
-        >
-          <FaWind className="text-6xl opacity-90" />
-        </motion.div>
+            <motion.div
+              className="w-64 h-64 rounded-full flex items-center justify-center
+                         bg-linear-to-br from-cyan-400 to-blue-500 shadow-2xl"
+              animate={{ scale }}
+              transition={{
+                duration: currentPhase?.time || 1,
+                ease: "easeInOut",
+              }}
+            >
+              <FaWind className="text-6xl opacity-90" />
+            </motion.div>
 
-        <motion.div
-          key={phase.label}
-          className="mt-6 text-center"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-        >
-          <h2 className="text-3xl font-bold">{phase.label}</h2>
-          <p className="text-xl text-gray-300">{count}s</p>
-        </motion.div>
+            <motion.div
+              key={currentPhase?.label}
+              className="mt-6 text-center"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+            >
+              <h2 className="text-3xl font-bold">{currentPhase?.label}</h2>
+              <p className="text-xl text-gray-300">{count}s</p>
+            </motion.div>
 
-        <button
-          onClick={() => setIsPaused(!isPaused)}
-          className="mt-6 px-8 py-3 rounded-xl
-                     bg-purple-600 hover:bg-purple-700
-                     transition font-semibold shadow-lg"
-        >
-          {isPaused ? "Resume" : "Pause"}
-        </button>
+            <button
+              onClick={() => setIsPaused(!isPaused)}
+              className="mt-6 px-8 py-3 rounded-xl
+                         bg-purple-600 hover:bg-purple-700
+                         transition font-semibold shadow-lg"
+            >
+              {isPaused ? "Resume" : "Pause"}
+            </button>
 
-        <div className="mt-4 text-sm text-gray-400">
-          Cycles Completed:{" "}
-          <span className="text-cyan-400">{cycles}</span>
-        </div>
+            <div className="mt-4 text-sm text-gray-400">
+              Cycles Completed:{" "}
+              <span className="text-cyan-400">{cycles}</span>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

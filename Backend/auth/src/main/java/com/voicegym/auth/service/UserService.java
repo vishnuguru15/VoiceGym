@@ -1,10 +1,12 @@
 package com.voicegym.auth.service;
 
-import com.voicegym.auth.dto.LoginRequest;
 import com.voicegym.auth.dto.RegisterRequest;
+import com.voicegym.auth.entity.Role;
 import com.voicegym.auth.entity.User;
+import com.voicegym.auth.exception.EmailAlreadyExistsException;
 import com.voicegym.auth.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -12,30 +14,20 @@ import org.springframework.stereotype.Service;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    // REGISTER
-    public void register(RegisterRequest request) {
+    public User registerUser(RegisterRequest request) {
 
-        if (userRepository.findByEmail(request.getEmail()).isPresent()) {
-            throw new RuntimeException("Email already exists");
+        if (userRepository.existsByEmail(request.getEmail())) {
+            throw new EmailAlreadyExistsException("Email already used");
         }
 
-        User user = User.builder()
-                .email(request.getEmail())
-                .password(request.getPassword()) // ⚠️ PLAIN TEXT
-                .build();
+        User user = new User();
+        user.setUsername(request.getUsername());
+        user.setEmail(request.getEmail());
+        user.setPassword(passwordEncoder.encode(request.getPassword())); // ✅ BCrypt
+        user.setRole(Role.USER); // ✅ default role
 
-        userRepository.save(user);
-    }
-
-    // LOGIN
-    public void login(LoginRequest request) {
-
-        User user = userRepository.findByEmail(request.getEmail())
-                .orElseThrow(() -> new RuntimeException("User not found"));
-
-        if (!user.getPassword().equals(request.getPassword())) {
-            throw new RuntimeException("Invalid password");
-        }
+        return userRepository.save(user);
     }
 }

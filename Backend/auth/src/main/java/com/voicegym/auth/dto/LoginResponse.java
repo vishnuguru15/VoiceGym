@@ -1,16 +1,13 @@
 package com.voicegym.auth.dto;
 
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
 
 @Getter
-@Setter
-@NoArgsConstructor
 @AllArgsConstructor
-@Builder
 public class LoginResponse {
-
-    // Optional: send basic user info (no password)
-     private Long id;
+    private String token;
     private String email;
-    private String message;
+    private String username;
+    private String role;
 }

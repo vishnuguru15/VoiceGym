@@ -13,35 +13,40 @@ const Register = () => {
   const [error, setError] = useState("");
 
   const handleRegister = async (e) => {
-    e.preventDefault();
-    setError("");
+  e.preventDefault();
+  setError("");
 
-    if (password !== confirm) {
-      setError("Passwords do not match");
-      return;
-    }
+  if (password !== confirm) {
+    setError("Passwords do not match");
+    return;
+  }
 
-    try {
-      const res = await fetch("http://localhost:8080/api/auth/register", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-  username: name,
-  email: email,
-  password: password
-}),
+  try {
+    const res = await fetch("http://localhost:8080/api/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        username: name,
+        email: email,
+        password: password,
+      }),
+    });
 
-      });
+    if (!res.ok) {
+  if (res.status === 409) {
+    const msg = await res.text();
+    throw new Error(msg); // "Email already used"
+  }
+  throw new Error("Registration failed");
+}
 
-      if (!res.ok) {
-        throw new Error("Registration failed");
-      }
 
-      navigate("/login");
-    } catch (err) {
-      setError(err.message);
-    }
-  };
+    navigate("/login");
+  } catch (err) {
+    setError(err.message);
+  }
+};
+
 
   return (
     <div className="min-h-screen bg-gray-900 flex items-center justify-center px-4">

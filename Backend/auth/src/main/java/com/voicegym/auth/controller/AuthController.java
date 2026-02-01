@@ -1,9 +1,11 @@
 package com.voicegym.auth.controller;
 
-import com.voicegym.auth.dto.LoginRequest;
-import com.voicegym.auth.dto.RegisterRequest;
+import com.voicegym.auth.dto.*;
+import com.voicegym.auth.entity.User;
+import com.voicegym.auth.service.AuthService;
 import com.voicegym.auth.service.UserService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -13,16 +15,16 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
 
     private final UserService userService;
+    private final AuthService authService;
 
     @PostMapping("/register")
-    public String register(@RequestBody RegisterRequest request) {
-        userService.register(request);
-        return "User registered successfully";
+    public ResponseEntity<String> register(@RequestBody RegisterRequest request) {
+        User user = userService.registerUser(request);
+        return ResponseEntity.ok("User registered successfully");
     }
 
     @PostMapping("/login")
-    public String login(@RequestBody LoginRequest request) {
-        userService.login(request);
-        return "Login successful";
+    public LoginResponse login(@RequestBody LoginRequest request) {
+        return authService.login(request);
     }
 }

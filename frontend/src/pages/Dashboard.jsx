@@ -1,11 +1,10 @@
 import React, { useEffect, useState } from "react";
-import Navbar from "../components/NavBar";
+import DashboardNavBar from "../components/DashboardNavBar";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import AccuracyHistory from "../components/AccuracyHistory";
 import BreathingHistory from "../components/BreathingHistory";
 import BreathingHeatmap from "../components/BreathingHeatmap";
-
 
 import {
   FaMicrophone,
@@ -25,12 +24,22 @@ const Dashboard = () => {
     bestStreak: 0,
   });
 
+  // ✅ Username from DB (stored in localStorage after login)
+  const [username, setUsername] = useState("");
+
+  useEffect(() => {
+    try {
+      const savedUser = JSON.parse(localStorage.getItem("user") || "null");
+      setUsername(savedUser?.username || "");
+    } catch (e) {
+      setUsername("");
+    }
+  }, []);
+
   /* ---------------- SPEECH ACCURACY ---------------- */
   useEffect(() => {
     try {
-      const history = JSON.parse(
-        localStorage.getItem("speechAccuracy") || "[]"
-      );
+      const history = JSON.parse(localStorage.getItem("speechAccuracy") || "[]");
 
       if (Array.isArray(history) && history.length > 0) {
         setAccuracyData(
@@ -40,9 +49,7 @@ const Dashboard = () => {
           }))
         );
 
-        setLatestAccuracy(
-          history[history.length - 1].accuracy + "%"
-        );
+        setLatestAccuracy(history[history.length - 1].accuracy + "%");
       }
     } catch (err) {
       console.error("Speech accuracy load failed", err);
@@ -51,9 +58,7 @@ const Dashboard = () => {
 
   /* ---------------- BREATHING DATA ---------------- */
   useEffect(() => {
-    const history = JSON.parse(
-      localStorage.getItem("breathingHistory") || "[]"
-    );
+    const history = JSON.parse(localStorage.getItem("breathingHistory") || "[]");
 
     if (history.length === 0) return;
 
@@ -69,19 +74,12 @@ const Dashboard = () => {
     const totalSessions = history.length;
 
     // Average duration
-    const totalTime = history.reduce(
-      (sum, s) => sum + s.durationSeconds,
-      0
-    );
+    const totalTime = history.reduce((sum, s) => sum + s.durationSeconds, 0);
     const avgDuration = Math.round(totalTime / totalSessions);
 
     // Best streak (by day)
     const days = [
-      ...new Set(
-        history.map((s) =>
-          new Date(s.timestamp).toDateString()
-        )
-      ),
+      ...new Set(history.map((s) => new Date(s.timestamp).toDateString())),
     ].sort((a, b) => new Date(a) - new Date(b));
 
     let streak = 1;
@@ -89,8 +87,7 @@ const Dashboard = () => {
 
     for (let i = 1; i < days.length; i++) {
       const diff =
-        (new Date(days[i]) - new Date(days[i - 1])) /
-        (1000 * 60 * 60 * 24);
+        (new Date(days[i]) - new Date(days[i - 1])) / (1000 * 60 * 60 * 24);
 
       if (diff === 1) {
         streak++;
@@ -155,12 +152,12 @@ const Dashboard = () => {
 
   return (
     <div className="min-h-screen bg-gray-900 text-white">
-      <Navbar />
+      <DashboardNavBar/>
 
       <div className="pt-24 max-w-7xl mx-auto px-6">
         {/* Welcome */}
         <h1 className="text-4xl font-extrabold mb-2">
-          Welcome back 👋
+          Welcome back {username ? `${username} 👋` : "👋"}
         </h1>
         <p className="text-gray-400 mb-10">
           Your AI trainer is ready for today's session
@@ -175,20 +172,14 @@ const Dashboard = () => {
               className={`rounded-2xl p-6 bg-linear-to-r ${stat.color} shadow-xl`}
             >
               <div className="text-4xl mb-4">{stat.icon}</div>
-              <div className="text-lg font-semibold">
-                {stat.title}
-              </div>
-              <div className="text-3xl font-bold mt-2">
-                {stat.value}
-              </div>
+              <div className="text-lg font-semibold">{stat.title}</div>
+              <div className="text-3xl font-bold mt-2">{stat.value}</div>
             </motion.div>
           ))}
         </div>
 
         {/* Modules */}
-        <h2 className="text-3xl font-bold mb-6">
-          Training Modules
-        </h2>
+        <h2 className="text-3xl font-bold mb-6">Training Modules</h2>
 
         <div className="grid md:grid-cols-3 gap-8">
           {modules.map((module, index) => (
@@ -199,12 +190,8 @@ const Dashboard = () => {
                          flex flex-col items-center justify-center text-center
                          shadow-lg hover:border-purple-500 transition-all"
             >
-              <div className="text-5xl text-purple-400 mb-4">
-                {module.icon}
-              </div>
-              <h3 className="text-xl font-bold mb-4">
-                {module.title}
-              </h3>
+              <div className="text-5xl text-purple-400 mb-4">{module.icon}</div>
+              <h3 className="text-xl font-bold mb-4">{module.title}</h3>
               <Link
                 to={module.link}
                 className="mt-auto px-6 py-2 rounded-lg 
@@ -240,15 +227,15 @@ const Dashboard = () => {
             </div>
           </>
         )}
-        <motion.div
-  initial={{ opacity: 0, y: 20 }}
-  animate={{ opacity: 1, y: 0 }}
-  transition={{ duration: 0.6 }}
-  className="mt-16 bg-gray-800 border border-gray-700 rounded-2xl p-8 shadow-xl"
->
-  <BreathingHeatmap />
-</motion.div>
 
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="mt-16 bg-gray-800 border border-gray-700 rounded-2xl p-8 shadow-xl"
+        >
+          <BreathingHeatmap />
+        </motion.div>
       </div>
     </div>
   );
